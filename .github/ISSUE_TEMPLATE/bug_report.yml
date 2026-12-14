@@ -13,37 +13,91 @@ body:
       description: What did you see, and what did you expect instead?
     validations:
       required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - The app crashed (closed by itself)
+        - The app froze or got very slow
+        - Something showed wrong or missing information
+        - A button or setting didn't work
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where in the app?
+      options:
+        - Sign-in or connecting
+        - NAS tab
+        - Control tab (Control Panel)
+        - Apps tab
+        - Files tab
+        - Monitor tab
+        - Somewhere else
+    validations:
+      required: true
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
-      description: Which screen, and what did you tap?
+      description: Which screen, and what did you tap? For files and folders, roughly how many items were in the folder?
       placeholder: |
-        1. Open Control Panel → Shared Folders
-        2. Tap a folder
+        1. Open Files → Photos
+        2. Open a folder with about 3,000 photos
         3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: Does it happen every time?
+      options:
+        - Every time
+        - Sometimes
+        - It happened once
     validations:
       required: true
   - type: input
     id: app-version
     attributes:
       label: SyManager version
-      description: Settings → About, or the TestFlight build number.
-      placeholder: 0.1.0 (1)
+      description: In the TestFlight app, tap SyManager; the version and build are shown under it.
+      placeholder: 0.3.1 (2)
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: Device and iOS version
-      placeholder: iPhone 17 Pro, iOS 26.1
+      label: Device
+      description: iPhone or iPad model. iOS Settings → General → About → Model Name.
+      placeholder: iPhone 17 Pro
     validations:
       required: true
   - type: input
-    id: nas
+    id: ios-version
     attributes:
-      label: NAS model and DSM version
-      placeholder: DS923+, DSM 7.2.2
+      label: iOS / iPadOS version
+      description: iOS Settings → General → About → iOS Version.
+      placeholder: "26.2"
+    validations:
+      required: true
+  - type: input
+    id: nas-model
+    attributes:
+      label: NAS model
+      description: In DSM, Control Panel → Info Center → General.
+      placeholder: DS923+
+    validations:
+      required: true
+  - type: input
+    id: dsm-version
+    attributes:
+      label: DSM version
+      description: In DSM, Control Panel → Info Center → General, or Control Panel → Update & Restore.
+      placeholder: DSM 7.2.2-72806 Update 3
     validations:
       required: true
   - type: dropdown
@@ -74,3 +128,7 @@ body:
       description: Drag files here. Please hide anything private first.
     validations:
       required: false
+  - type: markdown
+    attributes:
+      value: |
+        If the app crashed and you use TestFlight, you can also tap **Share** on the crash prompt that appears the next time you open it: that sends us the crash log.
