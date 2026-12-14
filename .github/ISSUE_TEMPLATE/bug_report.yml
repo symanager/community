@@ -109,7 +109,6 @@ body:
         - QuickConnect
         - Domain name or public address
         - VPN
-        - Demo mode
     validations:
       required: true
   - type: dropdown
