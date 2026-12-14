@@ -64,8 +64,8 @@ body:
     id: app-version
     attributes:
       label: SyManager version
-      description: In the TestFlight app, tap SyManager; the version and build are shown under it.
-      placeholder: 0.3.1 (2)
+      description: iOS Settings → General → iPhone Storage (or iPad Storage) → SyManager.
+      placeholder: 0.3.1
     validations:
       required: true
   - type: input
@@ -128,7 +128,3 @@ body:
       description: Drag files here. Please hide anything private first.
     validations:
       required: false
-  - type: markdown
-    attributes:
-      value: |
-        If the app crashed and you use TestFlight, you can also tap **Share** on the crash prompt that appears the next time you open it: that sends us the crash log.
